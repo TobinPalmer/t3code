@@ -22,6 +22,7 @@ import { ThreadDetailsCard } from "./ThreadDetailsCard";
 import { OpenInPicker } from "./OpenInPicker";
 import { ThreadDetailsMachineLoad } from "./ThreadDetailsMachineLoad";
 import { ThreadAutomationsPanel } from "./ThreadAutomationsPanel";
+import { ThreadAntigravitySwarmSection } from "./ThreadAntigravitySwarmSection";
 import { ThreadRelationshipsPanel } from "./ThreadRelationshipsControl";
 import { ThreadRepositorySections } from "./ThreadRepositorySections";
 import { ThreadServersPanel } from "./ThreadServersPanel";
@@ -300,12 +301,19 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
             ) : null,
           relationships:
             density === "full" && !props.draftId && (visible.lineage || visible.sideChats) ? (
-              <ThreadRelationshipsPanel
-                environmentId={props.environmentId}
-                threadId={props.threadId}
-                showLineage={visible.lineage}
-                showSideChats={visible.sideChats}
-              />
+              <>
+                <ThreadAntigravitySwarmSection
+                  environmentId={props.environmentId}
+                  threadId={props.threadId}
+                  enabled={props.isServerThread}
+                />
+                <ThreadRelationshipsPanel
+                  environmentId={props.environmentId}
+                  threadId={props.threadId}
+                  showLineage={visible.lineage}
+                  showSideChats={visible.sideChats}
+                />
+              </>
             ) : null,
           tasks:
             visible.tasks && props.taskList ? (

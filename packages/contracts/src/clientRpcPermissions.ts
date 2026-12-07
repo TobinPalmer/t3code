@@ -113,6 +113,8 @@ export const CLIENT_GUARDED_RPC_SCOPES = {
   [WS_METHODS.threadHandoffAdopt]: AuthOrchestrationOperateScope,
   // Send stores and sends a report from a thread's turn: the bar of running that thread.
   [WS_METHODS.agentFeedbackAnswerRequest]: AuthOrchestrationOperateScope,
+  // Steering a swarm dispatches turns or control actions to an Antigravity coordinator/agent.
+  [WS_METHODS.antigravityControlSwarm]: AuthOrchestrationOperateScope,
 } as const;
 export type ClientGuardedRpcTag = keyof typeof CLIENT_GUARDED_RPC_SCOPES;
 

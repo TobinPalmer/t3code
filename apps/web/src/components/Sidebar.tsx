@@ -118,6 +118,7 @@ import { readLocalApi } from "../localApi";
 import { configuredHostedAppUrl } from "../hostedPairing";
 import { useSidebarPendingFileDropStore } from "../sidebarPendingFileDropStore";
 import { SidebarFolderDrop } from "./sidebar/SidebarFolderDrop";
+import { SidebarAntigravitySwarms } from "./sidebar/SidebarAntigravitySwarms";
 import {
   buildProjectGroups,
   groupIconFallbacks,
@@ -3559,6 +3560,17 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
         }
       >
         <SidebarGroup className="flex-1" role="presentation">
+          {!isSearchingThreads ? (
+            <SidebarAntigravitySwarms
+              activeThreadRef={routeThreadRef}
+              fallbackThreadRef={
+                threads[0] ? scopeThreadRef(threads[0].environmentId, threads[0].id) : null
+              }
+              onBeforeOpen={() => {
+                if (isMobile) setOpenMobile(false);
+              }}
+            />
+          ) : null}
           {isSearchingThreads ? (
             threadSearchResults.length > 0 ? (
               <DndContext

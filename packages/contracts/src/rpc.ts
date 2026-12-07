@@ -1,4 +1,15 @@
 import {
+  AntigravitySwarmAgentTranscript,
+  AntigravitySwarmControlInput,
+  AntigravitySwarmControlResult,
+  AntigravitySwarmError,
+  AntigravitySwarmGetAgentTranscriptInput,
+  AntigravitySwarmGetInput,
+  AntigravitySwarmGetResult,
+  AntigravitySwarmListInput,
+  AntigravitySwarmListResult,
+} from "./antigravitySwarm.ts";
+import {
   OrchestrationV2SearchThreadError,
   OrchestrationV2SearchThreadInput,
   OrchestrationV2SearchThreadResult,
@@ -574,6 +585,10 @@ export const WS_METHODS = {
   providerInstallCancel: "provider.install.cancel",
   providerInstallSubscribe: "provider.install.subscribe",
   providerInstallRemove: "provider.install.remove",
+  antigravityListSwarms: "antigravity.listSwarms",
+  antigravityGetSwarm: "antigravity.getSwarm",
+  antigravityGetSwarmAgentTranscript: "antigravity.getSwarmAgentTranscript",
+  antigravityControlSwarm: "antigravity.controlSwarm",
 
   vcsPull: "vcs.pull",
   vcsRefreshStatus: "vcs.refreshStatus",
@@ -2650,6 +2665,33 @@ const WsAgentFeedbackAnswerRequestRpc = Rpc.make(WS_METHODS.agentFeedbackAnswerR
   error: Schema.Union([AgentFeedbackRequestError, EnvironmentAuthorizationError]),
 });
 
+const WsAntigravityListSwarmsRpc = Rpc.make(WS_METHODS.antigravityListSwarms, {
+  payload: AntigravitySwarmListInput,
+  success: AntigravitySwarmListResult,
+  error: Schema.Union([AntigravitySwarmError, EnvironmentAuthorizationError]),
+});
+
+const WsAntigravityGetSwarmRpc = Rpc.make(WS_METHODS.antigravityGetSwarm, {
+  payload: AntigravitySwarmGetInput,
+  success: AntigravitySwarmGetResult,
+  error: Schema.Union([AntigravitySwarmError, EnvironmentAuthorizationError]),
+});
+
+const WsAntigravityGetSwarmAgentTranscriptRpc = Rpc.make(
+  WS_METHODS.antigravityGetSwarmAgentTranscript,
+  {
+    payload: AntigravitySwarmGetAgentTranscriptInput,
+    success: AntigravitySwarmAgentTranscript,
+    error: Schema.Union([AntigravitySwarmError, EnvironmentAuthorizationError]),
+  },
+);
+
+const WsAntigravityControlSwarmRpc = Rpc.make(WS_METHODS.antigravityControlSwarm, {
+  payload: AntigravitySwarmControlInput,
+  success: AntigravitySwarmControlResult,
+  error: Schema.Union([AntigravitySwarmError, EnvironmentAuthorizationError]),
+});
+
 const WsScheduledTasksListWebhookDeliveriesRpc = Rpc.make(
   WS_METHODS.scheduledTasksListWebhookDeliveries,
   {
@@ -2724,6 +2766,10 @@ export const WsRpcGroup = RpcGroup.make(
   WsProviderInstallCancelRpc,
   WsProviderInstallSubscribeRpc,
   WsProviderInstallRemoveRpc,
+  WsAntigravityListSwarmsRpc,
+  WsAntigravityGetSwarmRpc,
+  WsAntigravityGetSwarmAgentTranscriptRpc,
+  WsAntigravityControlSwarmRpc,
   WsServerUpdateServerRpc,
   WsServerGetNpmReleaseRpc,
   WsServerUpdateServerWithProgressRpc,

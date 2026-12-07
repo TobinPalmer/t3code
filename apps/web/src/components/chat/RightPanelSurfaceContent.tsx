@@ -46,6 +46,11 @@ const DevicePanel = lazy(() =>
   import("../device/DevicePanel").then((module) => ({ default: module.DevicePanel })),
 );
 const FilePreviewPanel = lazy(() => import("../files/FilePreviewPanel"));
+const AntigravitySwarmPanel = lazy(() =>
+  import("../antigravity/AntigravitySwarmPanel").then((module) => ({
+    default: module.AntigravitySwarmPanel,
+  })),
+);
 const PullRequestDetailPanel = lazy(() => trackRequiredChunkLoad(loadPullRequestDetailPanel));
 const IssueDetailPanel = lazy(() => trackRequiredChunkLoad(loadIssueDetailPanel));
 const ThreadPullRequestsPanel = lazy(() => trackRequiredChunkLoad(loadThreadPullRequestsPanel));
@@ -330,5 +335,20 @@ export function RightPanelSurfaceContent(props: {
         </Suspense>
       );
     }
+    case "antigravity-swarm":
+      return (
+        <Suspense fallback={null}>
+          <AntigravitySwarmPanel
+            key={props.environmentId}
+            environmentId={props.environmentId}
+            threadRef={threadRef}
+            initialSessionId={surface.sessionId ?? null}
+            initialMemberId={surface.memberId ?? null}
+            onSessionChange={(sessionId) => {
+              useRightPanelStore.getState().openAntigravitySwarm(threadRef, { sessionId });
+            }}
+          />
+        </Suspense>
+      );
   }
 }

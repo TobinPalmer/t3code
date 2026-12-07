@@ -118,6 +118,12 @@ const isClosedViewEntry = (entry: unknown): entry is ClosedViewEntry => {
         typeof surface.runId === "string" &&
         typeof surface.title === "string"
       );
+    case "antigravity-swarm":
+      return (
+        (surface.sessionId === undefined || typeof surface.sessionId === "string") &&
+        (surface.memberId === undefined || typeof surface.memberId === "string") &&
+        (surface.title === undefined || typeof surface.title === "string")
+      );
     default:
       return false;
   }

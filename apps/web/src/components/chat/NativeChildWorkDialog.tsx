@@ -6,7 +6,7 @@ import type {
   ThreadId,
 } from "@t3tools/contracts";
 import { T, useGT } from "gt-react";
-import { ListTreeIcon } from "lucide-react";
+import { ListTreeIcon, UsersIcon } from "lucide-react";
 import { useState } from "react";
 
 import { orchestrationEnvironment } from "../../state/orchestration";
@@ -31,28 +31,39 @@ const stepLabel = (type: string) => {
 export function NativeChildWorkDialog(props: {
   readonly environmentId: EnvironmentId;
   readonly threadId: ThreadId;
+  readonly onOpenSwarmViewer?: () => void;
 }) {
   const [open, setOpen] = useState(false);
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <Button size="sm" variant="ghost" onClick={() => setOpen(true)}>
-        <ListTreeIcon />
-        <span className="@max-[420px]/composer-surface:sr-only">
-          <T>Subagent work</T>
-        </span>
-      </Button>
-      <DialogPopup className="max-w-2xl">
-        <DialogHeader>
-          <DialogTitle>
+    <div className="flex items-center gap-1">
+      {props.onOpenSwarmViewer ? (
+        <Button size="sm" variant="ghost" onClick={props.onOpenSwarmViewer}>
+          <UsersIcon />
+          <span className="@max-[420px]/composer-surface:sr-only">
+            <T>Swarm viewer</T>
+          </span>
+        </Button>
+      ) : null}
+      <Dialog open={open} onOpenChange={setOpen}>
+        <Button size="sm" variant="ghost" onClick={() => setOpen(true)}>
+          <ListTreeIcon />
+          <span className="@max-[420px]/composer-surface:sr-only">
             <T>Subagent work</T>
-          </DialogTitle>
-          <DialogDescription>
-            <T>Read only. These subagents cannot take messages.</T>
-          </DialogDescription>
-        </DialogHeader>
-        {open ? <NativeChildWorkContent {...props} /> : null}
-      </DialogPopup>
-    </Dialog>
+          </span>
+        </Button>
+        <DialogPopup className="max-w-2xl">
+          <DialogHeader>
+            <DialogTitle>
+              <T>Subagent work</T>
+            </DialogTitle>
+            <DialogDescription>
+              <T>Read only. These subagents cannot take messages.</T>
+            </DialogDescription>
+          </DialogHeader>
+          {open ? <NativeChildWorkContent {...props} /> : null}
+        </DialogPopup>
+      </Dialog>
+    </div>
   );
 }
 

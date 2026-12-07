@@ -783,6 +783,10 @@
     "./pull-request-references": {
       "types": "./src/pullRequestReferences.ts",
       "default": "./src/pullRequestReferences.ts"
+    },
+    "./state/antigravitySwarm": {
+      "types": "./src/state/antigravitySwarm.ts",
+      "default": "./src/state/antigravitySwarm.ts"
     }
   },
   "scripts": {

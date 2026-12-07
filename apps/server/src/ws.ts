@@ -147,6 +147,7 @@ import { RpcGroup, RpcSerialization, RpcServer } from "effect/rpc";
 
 import * as CheckpointDiffQuery from "./checkpointing/CheckpointDiffQuery.ts";
 import * as NativeChildWorkQuery from "./orchestration-v2/NativeChildWorkQuery.ts";
+import * as AntigravitySwarmService from "./provider/AntigravitySwarmService.ts";
 import * as ServerConfig from "./config.ts";
 import * as EnvironmentTheme from "./environmentTheme.ts";
 import * as Keybindings from "./keybindings.ts";
@@ -2090,6 +2091,7 @@ export const layerWsRpc = (
       const agentSessionImporter = yield* AgentSessionImporter.AgentSessionImporter;
       const checkpointDiffQuery = yield* CheckpointDiffQuery.CheckpointDiffQuery;
       const nativeChildWork = yield* NativeChildWorkQuery.NativeChildWorkQuery;
+      const antigravitySwarm = yield* AntigravitySwarmService.AntigravitySwarmService;
       const keybindings = yield* Keybindings.Keybindings;
       const featureFlags = yield* FeatureFlags.FeatureFlags;
       const environmentTheme = yield* EnvironmentTheme.EnvironmentThemeService;
@@ -2719,6 +2721,11 @@ export const layerWsRpc = (
           readWorkflowScript({ scriptPath: input.scriptPath }),
         [ORCHESTRATION_V2_WS_METHODS.getNativeChildWork]: (input) =>
           nativeChildWork.getNativeChildWork(input),
+        [WS_METHODS.antigravityListSwarms]: () => antigravitySwarm.listSwarms(),
+        [WS_METHODS.antigravityGetSwarm]: (input) => antigravitySwarm.getSwarm(input),
+        [WS_METHODS.antigravityGetSwarmAgentTranscript]: (input) =>
+          antigravitySwarm.getSwarmAgentTranscript(input),
+        [WS_METHODS.antigravityControlSwarm]: (input) => antigravitySwarm.controlSwarm(input),
         [ORCHESTRATION_V2_WS_METHODS.getTurnItem]: (input) =>
           threadManagement.getTurnItem(input).pipe(
             Effect.mapError(

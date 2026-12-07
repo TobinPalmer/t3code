@@ -34,6 +34,7 @@ const RIGHT_PANEL_KINDS = [
   "thread",
   "linked-thread",
   "workflow-run",
+  "antigravity-swarm",
 ] as const;
 export type RightPanelKind = (typeof RIGHT_PANEL_KINDS)[number];
 
@@ -122,6 +123,14 @@ export type RightPanelSurface =
       environmentId: string;
       runId: string;
       title: string;
+    }
+  /** Live viewer for an Antigravity swarm or native Antigravity subagent session. */
+  | {
+      id: "antigravity-swarm";
+      kind: "antigravity-swarm";
+      sessionId?: string;
+      memberId?: string;
+      title?: string;
     };
 
 export type ThreadSurface = { id: `thread:${string}`; kind: "thread"; threadId: ThreadId };
@@ -254,6 +263,10 @@ interface RightPanelStoreState {
     ref: ScopedThreadRef,
     target: { environmentId: string; runId: string; title: string },
   ) => void;
+  openAntigravitySwarm: (
+    ref: ScopedThreadRef,
+    target?: { sessionId?: string; memberId?: string; title?: string },
+  ) => void;
   setPullRequestDetailTab: (
     ref: ScopedThreadRef,
     surfaceId: string,
@@ -352,6 +365,8 @@ const singletonSurface = (
       return { id: "pull-requests", kind };
     case "device":
       return { id: "device", kind };
+    case "antigravity-swarm":
+      return { id: "antigravity-swarm", kind };
   }
 };
 
@@ -1166,6 +1181,23 @@ export const useRightPanelStore = create<RightPanelStoreState>()(
               isOpen: current.isOpen || current.surfaces.length === 0,
               activeSurfaceId: surface.id,
               surfaces: [surface],
+            };
+          }),
+        ),
+      openAntigravitySwarm: (ref, target) =>
+        set((state) =>
+          userAction(state, scopedThreadKey(ref), (current) => {
+            const surface: Extract<RightPanelSurface, { kind: "antigravity-swarm" }> = {
+              id: "antigravity-swarm",
+              kind: "antigravity-swarm",
+              ...(target?.sessionId ? { sessionId: target.sessionId } : {}),
+              ...(target?.memberId ? { memberId: target.memberId } : {}),
+              ...(target?.title ? { title: target.title } : {}),
+            };
+            const next = upsertSurface(current, surface);
+            return {
+              ...next,
+              surfaces: next.surfaces.map((entry) => (entry.id === surface.id ? surface : entry)),
             };
           }),
         ),

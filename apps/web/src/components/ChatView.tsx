@@ -4152,6 +4152,13 @@ export default function ChatView(props: ChatViewProps) {
                                     <NativeChildWorkDialog
                                       environmentId={environmentId}
                                       threadId={threadId}
+                                      onOpenSwarmViewer={() => {
+                                        if (activeThreadRef) {
+                                          useRightPanelStore
+                                            .getState()
+                                            .openAntigravitySwarm(activeThreadRef);
+                                        }
+                                      }}
                                     />
                                   ) : null
                                 }
@@ -4603,6 +4610,11 @@ export default function ChatView(props: ChatViewProps) {
           onAddPullRequests={addPullRequestsSurfaceStable}
           onAddDevice={addDeviceSurfaceStable}
           onAddSideChat={sideChatsOffered ? openSideChatStable : undefined}
+          onAddAntigravitySwarm={
+            activeThreadRef
+              ? () => useRightPanelStore.getState().openAntigravitySwarm(activeThreadRef)
+              : undefined
+          }
           browserAvailable={canOperatePreview && browserAvailable}
           terminalAvailable={activeProject !== null && canOperateTerminal}
           diffAvailable={diffAvailable}
