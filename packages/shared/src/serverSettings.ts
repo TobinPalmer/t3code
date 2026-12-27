@@ -448,6 +448,7 @@ export function applyServerSettingsPatch(
     worktreeCleanup: worktreeCleanupPatch,
     // Merged per entry below; its `null` removals must not reach deepMerge.
     usageLimitSources: usageLimitSourcesPatch,
+    maxModeThreads: maxModeThreadsPatch,
     textGenerators: textGeneratorsPatch,
     secretProviders: secretProvidersPatch,
     sourceControlHosts: sourceControlHostsPatch,
@@ -568,8 +569,17 @@ export function applyServerSettingsPatch(
     };
   }
   const next = deepMerge(current, patchForMerge);
+  const maxModeThreads = { ...current.maxModeThreads };
+  for (const [threadId, enabled] of Object.entries(maxModeThreadsPatch ?? {})) {
+    if (enabled === null) {
+      delete maxModeThreads[threadId];
+    } else {
+      maxModeThreads[threadId] = enabled;
+    }
+  }
   const nextWithReplacementsBase = {
     ...next,
+    maxModeThreads,
     disabledAgentMcpServers: setAgentMcpServerOff
       ? setMembership(
           next.disabledAgentMcpServers,
