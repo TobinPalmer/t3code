@@ -119,6 +119,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  type ReactNode,
 } from "react";
 import { msg, T, useGT, useMessages, Var, plural, part } from "gt-react";
 import { createPortal, flushSync } from "react-dom";
@@ -675,6 +676,7 @@ export interface ChatComposerProps {
   setThreadError: (threadId: ThreadId | null, error: string | null) => void;
   onExpandImage: (preview: ExpandedImagePreview) => void;
   onFileOpen: (attachment: ChatFileAttachment) => void;
+  footerStartAction?: ReactNode;
 }
 
 const LazyComposerAddProviderDialog = lazy(() =>
@@ -839,6 +841,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
     setThreadError,
     onExpandImage,
     onFileOpen,
+    footerStartAction,
     editingQueuedAttachments,
     removedEditingQueuedAttachments,
     onRemoveEditingQueuedAttachment,
@@ -5525,7 +5528,12 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                     "hidden sm:flex",
                 )}
               >
-                {composerAttachButton ? <div className="me-2">{composerAttachButton}</div> : null}
+                {composerAttachButton || footerStartAction ? (
+                  <div className="me-2 flex shrink-0 items-center gap-1">
+                    {composerAttachButton}
+                    {footerStartAction}
+                  </div>
+                ) : null}
                 {keys.length > 0 ? (
                   <Button
                     type="button"

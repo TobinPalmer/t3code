@@ -1,3 +1,4 @@
+import { MaxModeSwitch } from "./chat/MaxModeSwitch";
 import {
   composerRequiresModifier,
   composerShortcutEmpty,
@@ -4695,6 +4696,16 @@ export default function ChatView(props: ChatViewProps) {
                                 setThreadError={setThreadError}
                                 onExpandImage={onExpandDraftImage}
                                 onFileOpen={openFileAttachmentStable}
+                                footerStartAction={
+                                  isServerThread && activeThreadShell !== null ? (
+                                    <MaxModeSwitch
+                                      key={activeThreadShell.id}
+                                      environmentId={environmentId}
+                                      threadId={activeThreadShell.id}
+                                      available={canOperateThread && selectedProvider === "codex"}
+                                    />
+                                  ) : null
+                                }
                                 editingQueuedAttachments={queuedRunEdit.editingAttachments}
                                 removedEditingQueuedAttachments={
                                   queuedRunEdit.removedEditingAttachments
