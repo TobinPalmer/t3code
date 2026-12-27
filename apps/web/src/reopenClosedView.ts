@@ -176,6 +176,13 @@ function reopenPanelTab(
       break;
     case "workflow-run":
       return false;
+    case "antigravity-swarm":
+      panels.openAntigravitySwarm(ref, {
+        ...(surface.sessionId ? { sessionId: surface.sessionId } : {}),
+        ...(surface.memberId ? { memberId: surface.memberId } : {}),
+        ...(surface.title ? { title: surface.title } : {}),
+      });
+      break;
     default:
       panels.open(ref, surface.kind);
   }

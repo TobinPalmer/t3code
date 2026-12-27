@@ -52,6 +52,7 @@ import {
   MessagesSquare,
   Plus,
   TerminalSquare,
+  Users,
   Volume2Icon,
   VolumeOffIcon,
   WorkflowIcon,
@@ -183,6 +184,8 @@ export interface RightPanelTabsProps {
   onAddSubagents?: (() => void) | undefined;
   /** Absent where side chats are not offered. */
   onAddSideChat?: (() => void) | undefined;
+  /** Opens the Antigravity swarm and subagents viewer tab. */
+  onAddAntigravitySwarm?: (() => void) | undefined;
   browserAvailable: boolean;
   terminalAvailable: boolean;
   diffAvailable: boolean;
@@ -378,6 +381,7 @@ function RightPanelEmptyState(props: {
   onAddSubagents?: (() => void) | undefined;
   /** Absent where side chats are not offered. */
   onAddSideChat?: (() => void) | undefined;
+  onAddAntigravitySwarm?: (() => void) | undefined;
   browserAvailable: boolean;
   terminalAvailable: boolean;
   diffAvailable: boolean;
@@ -477,6 +481,19 @@ function RightPanelEmptyState(props: {
             disabledReason:
               props.sideChatDisabledReason ?? messages(SURFACE_UNAVAILABLE_HINTS.sideChat),
             onClick: props.onAddSideChat,
+          },
+        ]
+      : []),
+    ...(props.onAddAntigravitySwarm
+      ? [
+          {
+            label: msg("Antigravity Swarm"),
+            description: msg("Inspect running Antigravity swarm agents, board, and transcripts."),
+            icon: Users,
+            shortcut: "A",
+            available: true,
+            disabledReason: "",
+            onClick: props.onAddAntigravitySwarm,
           },
         ]
       : []),
@@ -690,6 +707,8 @@ function surfaceTitle(
       return resolve(msg("Thread"));
     case "workflow-run":
       return surface.title;
+    case "antigravity-swarm":
+      return surface.title ?? resolve(msg("Swarm"));
     case "linked-thread":
       return linkedThreadTitle(surface, resolve(msg`Thread on ${{ label: surface.label }}`));
     case "preview": {
@@ -805,6 +824,8 @@ function SurfaceIcon({
       return <MessagesSquare className="size-3 shrink-0" />;
     case "workflow-run":
       return <WorkflowIcon className="size-3 shrink-0" />;
+    case "antigravity-swarm":
+      return <Users className="size-3 shrink-0" />;
     case "device":
       return surface.target?.platform === "ios" ? (
         <AppleIcon className="size-3 shrink-0" />
@@ -1451,6 +1472,18 @@ export function RightPanelTabs({ ref, ...props }: RightPanelTabsProps) {
           },
         ]
       : []),
+    ...(props.onAddAntigravitySwarm
+      ? [
+          {
+            label: msg("Antigravity Swarm"),
+            icon: Users,
+            shortcut: "A",
+            available: true,
+            disabledReason: "",
+            onClick: props.onAddAntigravitySwarm,
+          },
+        ]
+      : []),
   ] as const;
   const canAddSurface = addSurfaceActions.some((action) => action.available);
 
@@ -1998,6 +2031,7 @@ export function RightPanelTabs({ ref, ...props }: RightPanelTabsProps) {
             onAddDevice={props.onAddDevice}
             onAddSubagents={props.onAddSubagents}
             onAddSideChat={props.onAddSideChat}
+            onAddAntigravitySwarm={props.onAddAntigravitySwarm}
             browserAvailable={props.browserAvailable}
             terminalAvailable={props.terminalAvailable}
             diffAvailable={props.diffAvailable}
